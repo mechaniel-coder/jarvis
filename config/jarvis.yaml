@@ -1,0 +1,63 @@
+# Jarvis Configuration
+
+orchestrator:
+  name: "Jarvis Orchestrator"
+  host: "localhost"
+  port: 5000
+  log_level: "INFO"
+  
+rabbitmq:
+  host: "localhost"
+  port: 5672
+  username: "jarvis"
+  password: "jarvis_secure_password"
+  virtual_host: "/jarvis"
+  prefetch_count: 1
+  heartbeat: 60
+  
+state_store:
+  type: "sqlite"  # or "redis"
+  sqlite_path: "state/jarvis.db"
+  redis_host: "localhost"
+  redis_port: 6379
+  redis_db: 0
+  
+voice:
+  wake_word: "jarvis"
+  wake_word_model: "models/jarvis_wake.onnx"
+  speech_recognition:
+    model: "base"  # whisper model: tiny, base, small
+    device: "NPU"  # NPU, GPU, CPU
+    language: "en"
+  text_to_speech:
+    engine: "edge-tts"  # pyttsx3, edge-tts
+    voice: "en-US-GuyNeural"
+    rate: 175
+    
+llm:
+  provider: "openai"  # openai, anthropic, local
+  model: "gpt-4-turbo-preview"
+  api_key_env: "OPENAI_API_KEY"
+  temperature: 0.7
+  max_tokens: 2000
+  
+safety:
+  confirmation_required:
+    - "delete_file"
+    - "delete_folder"
+    - "run_command"
+    - "shutdown"
+    - "restart"
+  allowed_directories:
+    - "C:\\Users"
+    - "C:\\workspace"
+  blocked_directories:
+    - "C:\\Windows"
+    - "C:\\Program Files"
+    - "C:\\Program Files (x86)"
+  log_all_actions: true
+  
+persona:
+  name: "Jarvis"
+  style: "adaptive"  # first-person to user, third-person in logs
+  confidence_threshold: 0.7

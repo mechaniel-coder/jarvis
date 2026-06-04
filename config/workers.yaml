@@ -1,0 +1,47 @@
+# Worker Configuration
+
+python_worker:
+  name: "Jarvis Python Worker"
+  queues:
+    - "tools.python.*"
+  concurrency: 3
+  log_level: "INFO"
+  retry_attempts: 3
+  retry_delay: 5  # seconds
+  
+node_worker:
+  name: "Jarvis Node Worker"
+  queues:
+    - "tools.node.*"
+  concurrency: 5
+  log_level: "INFO"
+  retry_attempts: 3
+  retry_delay: 5
+  
+remote_worker:
+  name: "Jarvis Remote Worker"
+  queues:
+    - "tools.remote.*"
+  concurrency: 2
+  log_level: "INFO"
+  retry_attempts: 3
+  retry_delay: 10
+  
+  # SSH Configuration
+  ssh:
+    hosts:
+      prod-api:
+        hostname: "prod.example.com"
+        port: 22
+        username: "deploy"
+        key_file: "~/.ssh/id_rsa"
+      staging-api:
+        hostname: "staging.example.com"
+        port: 22
+        username: "deploy"
+        key_file: "~/.ssh/id_rsa"
+      dev-server:
+        hostname: "dev.example.com"
+        port: 22
+        username: "developer"
+        key_file: "~/.ssh/id_rsa"

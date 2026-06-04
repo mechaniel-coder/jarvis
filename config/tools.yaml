@@ -1,0 +1,197 @@
+# Jarvis Tool Registry
+
+python:
+  open_app:
+    queue: "tools.python.open_app"
+    module: "workers.python.tools.open_app"
+    function: "open_app"
+    description: "Open an application by name"
+    requires_confirmation: false
+    parameters:
+      name: "Application name (e.g., notepad, chrome, explorer)"
+      
+  close_app:
+    queue: "tools.python.close_app"
+    module: "workers.python.tools.open_app"
+    function: "close_app"
+    description: "Close an application by name"
+    requires_confirmation: false
+    parameters:
+      name: "Application name"
+      
+  run_command:
+    queue: "tools.python.run_command"
+    module: "workers.python.tools.run_command"
+    function: "run_command"
+    description: "Execute a shell command"
+    requires_confirmation: true
+    parameters:
+      command: "Shell command to execute"
+    allowed_commands:
+      - "git"
+      - "npm"
+      - "pip"
+      - "python"
+      - "node"
+      - "dir"
+      - "ls"
+      
+  read_file:
+    queue: "tools.python.read_file"
+    module: "workers.python.tools.files"
+    function: "read_file"
+    description: "Read contents of a file"
+    requires_confirmation: false
+    parameters:
+      path: "Absolute path to file"
+      
+  write_file:
+    queue: "tools.python.write_file"
+    module: "workers.python.tools.files"
+    function: "write_file"
+    description: "Write content to a file"
+    requires_confirmation: false
+    parameters:
+      path: "Absolute path to file"
+      content: "Content to write"
+      
+  delete_file:
+    queue: "tools.python.delete_file"
+    module: "workers.python.tools.files"
+    function: "delete_file"
+    description: "Delete a file"
+    requires_confirmation: true
+    parameters:
+      path: "Absolute path to file"
+      
+  list_files:
+    queue: "tools.python.list_files"
+    module: "workers.python.tools.files"
+    function: "list_files"
+    description: "List files in a directory"
+    requires_confirmation: false
+    parameters:
+      path: "Directory path"
+      pattern: "Optional glob pattern (e.g., *.txt)"
+      
+  move_file:
+    queue: "tools.python.move_file"
+    module: "workers.python.tools.files"
+    function: "move_file"
+    description: "Move or rename a file"
+    requires_confirmation: false
+    parameters:
+      source: "Source path"
+      destination: "Destination path"
+      
+  type_text:
+    queue: "tools.python.type_text"
+    module: "workers.python.tools.keyboard_mouse"
+    function: "type_text"
+    description: "Type text using keyboard automation"
+    requires_confirmation: false
+    parameters:
+      text: "Text to type"
+      
+  press_key:
+    queue: "tools.python.press_key"
+    module: "workers.python.tools.keyboard_mouse"
+    function: "press_key"
+    description: "Press a keyboard key or combination"
+    requires_confirmation: false
+    parameters:
+      key: "Key name or combination (e.g., ctrl+c)"
+      
+  click_mouse:
+    queue: "tools.python.click_mouse"
+    module: "workers.python.tools.keyboard_mouse"
+    function: "click_mouse"
+    description: "Click mouse at coordinates"
+    requires_confirmation: false
+    parameters:
+      x: "X coordinate"
+      y: "Y coordinate"
+      button: "left, right, or middle"
+
+node:
+  discord_send_message:
+    queue: "tools.node.discord.send_message"
+    module: "workers.node.tools.discord"
+    function: "sendMessage"
+    description: "Send a message to a Discord channel"
+    requires_confirmation: false
+    parameters:
+      channel_id: "Discord channel ID"
+      message: "Message content"
+      
+  chrome_open:
+    queue: "tools.node.chrome.open"
+    module: "workers.node.tools.chrome"
+    function: "openPage"
+    description: "Open a URL in Chrome"
+    requires_confirmation: false
+    parameters:
+      url: "URL to open"
+      
+  chrome_scrape:
+    queue: "tools.node.chrome.scrape"
+    module: "workers.node.tools.chrome"
+    function: "scrapePage"
+    description: "Scrape content from a webpage"
+    requires_confirmation: false
+    parameters:
+      url: "URL to scrape"
+      selector: "CSS selector"
+      
+  github_clone:
+    queue: "tools.node.github.clone"
+    module: "workers.node.tools.github"
+    function: "cloneRepo"
+    description: "Clone a GitHub repository"
+    requires_confirmation: false
+    parameters:
+      repo: "Repository (owner/repo)"
+      destination: "Local path"
+      
+  github_create_repo:
+    queue: "tools.node.github.create_repo"
+    module: "workers.node.tools.github"
+    function: "createRepo"
+    description: "Create a new GitHub repository"
+    requires_confirmation: false
+    parameters:
+      name: "Repository name"
+      private: "true or false"
+
+remote:
+  ssh_run:
+    queue: "tools.remote.ssh.run"
+    module: "workers.remote.tools.ssh"
+    function: "run_command"
+    description: "Execute command on remote server via SSH"
+    requires_confirmation: true
+    parameters:
+      host: "Hostname or alias"
+      command: "Command to execute"
+    allowed_hosts:
+      - "prod-api"
+      - "staging-api"
+      - "dev-server"
+      
+  docker_restart:
+    queue: "tools.remote.docker.restart"
+    module: "workers.remote.tools.docker"
+    function: "restart_container"
+    description: "Restart a Docker container"
+    requires_confirmation: true
+    parameters:
+      container: "Container name or ID"
+      
+  ec2_start:
+    queue: "tools.remote.ec2.start"
+    module: "workers.remote.tools.ec2"
+    function: "start_instance"
+    description: "Start an EC2 instance"
+    requires_confirmation: true
+    parameters:
+      instance_id: "EC2 instance ID"

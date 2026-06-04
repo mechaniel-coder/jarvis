@@ -1,0 +1,39 @@
+# Jarvis - Distributed AI Automation Platform
+# Python 3.14 Compatible Dependencies - Latest Versions
+
+# Message Queue
+pika
+
+# Database & State Management
+sqlalchemy
+redis
+
+# AI & NLP - Latest LLM APIs
+openai
+anthropic
+requests
+
+# Voice Processing - Latest
+openai-whisper
+pyttsx3
+edge-tts
+sounddevice
+soundfile
+
+# Windows Automation
+keyboard
+mouse
+pywin32
+
+# Remote Execution - Latest
+paramiko
+docker
+boto3
+
+# Utilities - Latest
+pyyaml
+python-dotenv
+cryptography
+psutil
+numpy
+python-dateutil
